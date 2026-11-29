@@ -1,4 +1,5 @@
 fx_version 'cerulean'
+name 'kora_sound'
 game 'gta5'
 lua54 'yes'
 author 'Kakarot'
