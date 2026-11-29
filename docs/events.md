@@ -9,7 +9,7 @@ These are the classic `interact-sound` events, kept so older scripts keep workin
 
 ## Server net events (client to server)
 
-Each handler first applies the per-player cooldown (`Config.cooldownMs`, calls inside the window are dropped), then requires `soundFile` to match letters, digits, `_` and `-` only (max 128 characters). A volume that is not a number between 0 and 2 is dropped and replaced by the resolved default.
+Each handler first applies the per-player rate limit (`Config.rateMax` calls per `Config.rateWindowMs`, extra calls are dropped), then requires `soundFile` to match letters, digits, `_` and `-` only (max 128 characters). A volume that is not a number between 0 and 2 is dropped and replaced by the resolved default.
 
 | Event | Arguments | Behaviour |
 | --- | --- | --- |

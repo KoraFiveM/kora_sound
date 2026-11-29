@@ -3,7 +3,13 @@ Config = {}
 Config.defaultVolume = 0.3
 Config.defaultRange = 30.0     -- used when playInArea is called without a radius
 Config.minFalloffVolume = 0.05 -- floor volume at the edge of range, not a hard cutoff
-Config.cooldownMs = 150        -- per-player anti-spam on the legacy net-event entry points
+-- Per-player anti-spam on the legacy net-event entry points: at most rateMax calls per rateWindowMs.
+Config.rateMax = 4
+Config.rateWindowMs = 2000
+-- Legacy client events that play a sound for other players (PlayOnAll, PlayOnOne to another player).
+-- Off by default; server code reaches everyone through the PlaySound* exports instead.
+Config.allowClientBroadcast = false
+Config.clientMaxDistance = 50.0 -- radius cap for the client PlayWithinDistance event
 
 -- Category presets used when a caller doesn't pass an explicit volume.
 Config.categories = {

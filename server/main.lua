@@ -1,16 +1,9 @@
 local AREA_DISTANCE_LIMIT = 300.0
 
-local playerCooldowns = {}
 local activeLoops = {}
 
 local function passesCooldown(src)
-    local now = GetGameTimer()
-    local last = playerCooldowns[src]
-    if last and (now - last) < Config.cooldownMs then
-        return false
-    end
-    playerCooldowns[src] = now
-    return true
+    return Kora.guard.rate(src, 'interactsound', Config.rateMax, Config.rateWindowMs)
 end
 
 -- The legacy net-event entry points below take soundFile/soundVolume straight
@@ -109,32 +102,41 @@ Kora.compat.provideExport('interact-sound', 'PlaySoundInArea', playInArea)
 Kora.compat.provideExport('interact-sound', 'StopSound', stopSound)
 
 RegisterNetEvent('InteractSound_SV:PlayOnOne', function(clientNetId, soundFile, soundVolume)
-    if not passesCooldown(source) then return end
+    local src = source
+    if not passesCooldown(src) then return end
     if not validSoundFile(soundFile) then return end
     local target = tonumber(clientNetId)
     -- GetPlayerName raises on 0 and other non-ids, so only a positive whole id reaches it.
     if not target or target < 1 or target % 1 ~= 0 or GetPlayerName(target) == nil then return end
+    if target ~= src and not Config.allowClientBroadcast then
+        Kora.guard.violation(src, 'sound.broadcast')
+        return
+    end
     playOnSource(target, soundFile, validVolume(soundVolume))
 end)
 
 RegisterNetEvent('InteractSound_SV:PlayOnSource', function(soundFile, soundVolume)
-    if not passesCooldown(source) then return end
+    local src = source
+    if not passesCooldown(src) then return end
     if not validSoundFile(soundFile) then return end
-    playOnSource(source, soundFile, validVolume(soundVolume))
+    playOnSource(src, soundFile, validVolume(soundVolume))
 end)
 
 RegisterNetEvent('InteractSound_SV:PlayOnAll', function(soundFile, soundVolume)
-    if not passesCooldown(source) then return end
+    local src = source
+    if not passesCooldown(src) then return end
     if not validSoundFile(soundFile) then return end
+    if not Config.allowClientBroadcast then
+        Kora.guard.violation(src, 'sound.broadcast')
+        return
+    end
     playOnAll(soundFile, validVolume(soundVolume))
 end)
 
 RegisterNetEvent('InteractSound_SV:PlayWithinDistance', function(maxDistance, soundFile, soundVolume)
-    if not passesCooldown(source) then return end
+    local src = source
+    if not passesCooldown(src) then return end
     if not validSoundFile(soundFile) then return end
-    playInArea(GetEntityCoords(GetPlayerPed(source)), tonumber(maxDistance), soundFile, validVolume(soundVolume))
-end)
-
-AddEventHandler('playerDropped', function()
-    playerCooldowns[source] = nil
+    local radius = math.min(tonumber(maxDistance) or Config.defaultRange, Config.clientMaxDistance)
+    playInArea(GetEntityCoords(GetPlayerPed(src)), radius, soundFile, validVolume(soundVolume))
 end)

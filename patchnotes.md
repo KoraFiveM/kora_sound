@@ -1,2 +1,4 @@
+- 0.2.3
+  - hardening: legacy client events that play for other players are off by default (`Config.allowClientBroadcast`), per-player rate limit and radius cap
 - 0.2.2
   - added version check
