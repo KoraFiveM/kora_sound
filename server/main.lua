@@ -109,7 +109,7 @@ RegisterNetEvent('InteractSound_SV:PlayOnOne', function(clientNetId, soundFile, 
     -- GetPlayerName raises on 0 and other non-ids, so only a positive whole id reaches it.
     if not target or target < 1 or target % 1 ~= 0 or GetPlayerName(target) == nil then return end
     if target ~= src and not Config.allowClientBroadcast then
-        Kora.guard.violation(src, 'sound.broadcast')
+        Kora.print.debug(('ignored legacy broadcast from %s'):format(src))
         return
     end
     playOnSource(target, soundFile, validVolume(soundVolume))
@@ -127,7 +127,7 @@ RegisterNetEvent('InteractSound_SV:PlayOnAll', function(soundFile, soundVolume)
     if not passesCooldown(src) then return end
     if not validSoundFile(soundFile) then return end
     if not Config.allowClientBroadcast then
-        Kora.guard.violation(src, 'sound.broadcast')
+        Kora.print.debug(('ignored legacy broadcast from %s'):format(src))
         return
     end
     playOnAll(soundFile, validVolume(soundVolume))
