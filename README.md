@@ -67,3 +67,13 @@ loop/stop, and per-player cooldown on top of the original's event API.
 
 ## Documentation
 Full docs (exports, events, configuration, sounds, troubleshooting) are in [`docs/`](docs/index.md).
+
+## Install
+
+1. Install with the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe), or copy this folder into your `resources` directory.
+2. Make sure its dependencies start first: `kora_lib`.
+3. Add `ensure kora_sound` to your `server.cfg`.
+
+## Configuration
+
+Settings live in `config.lua`. Debug output is off by default.
