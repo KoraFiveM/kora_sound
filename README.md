@@ -7,12 +7,19 @@
 > **Help shape Kora:** try it out, share feedback, report bugs through this
 > repository’s Issues, and contribute improvements through pull requests.
 
-# interact-sound
+# kora_sound
 
-Basic custom-sound playback, built on kora_lib, with area sync, distance
+Sound playback for the Kora framework, built on kora_lib, with area sync, distance
 falloff, sound categories, loop/stop, and per-player anti-spam.
 
+## Requirements and installation
+
+Requires `kora_lib`. The normal install path is the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe). Manually: `ensure kora_lib`, then `ensure kora_sound`. Settings live in `config.lua`.
+
 ## Client export
+
+The exports are registered under the `interact-sound` resource name (see Compatibility), so existing callers keep working.
+
 ```lua
 exports['interact-sound']:PlaySound(soundFile, volume?, options?)
 -- options = { loop = true, id = 'someHandle' }  -- id required to loop or stop later
@@ -54,6 +61,8 @@ exports['interact-sound']:PlaySoundAll('security-alarm', nil, { loop = true, id 
 exports['interact-sound']:StopSound('bank_alarm')
 ```
 
+## Compatibility
+
 The classic `InteractSound_CL:*` / `InteractSound_SV:*` events from the
 original resource still work, for anything else on your server already
 calling them directly.
@@ -62,6 +71,7 @@ Sound files go in `client/html/sounds/` as `.ogg`; reference them by name
 without the extension.
 
 ## Credits
+
 Based on [plunkettscott/interact-sound](https://github.com/plunkettscott/interact-sound).
 This version rebuilds it on kora_lib and adds area falloff, sound categories,
 loop/stop, and per-player cooldown on top of the original's event API.
@@ -79,3 +89,7 @@ Full docs (exports, events, configuration, sounds, troubleshooting) are in [`doc
 ## Configuration
 
 Settings live in `config.lua`. Debug output is off by default.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
