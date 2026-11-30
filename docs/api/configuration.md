@@ -19,7 +19,10 @@ Every key of `Config` in `config.lua`.
 | defaultVolume | number | 0.3 | Volume used when a sound file has no category mapping and no explicit volume is given. | Restart. |
 | defaultRange | number | 30.0 | Radius used by `PlaySoundInArea` when no radius (nil) is passed; a radius of 0 or less is used as given. | Restart. |
 | minFalloffVolume | number | 0.05 | Volume floor at the edge of an area sound's radius (not a hard cutoff — audio is still audible there, just quiet). | Restart. |
-| cooldownMs | number (ms) | 150 | Per-player anti-spam cooldown applied only to the legacy `InteractSound_SV:*` net events, not to direct export calls. | Restart. |
+| rateMax | number | 4 | Calls allowed per `rateWindowMs` for each player on the legacy `InteractSound_SV:*` net events, not to direct export calls. | Restart. |
+| rateWindowMs | number (ms) | 2000 | Window for `rateMax`. | Restart. |
+| allowClientBroadcast | boolean | false | Lets clients play sounds for other players through the legacy `PlayOnAll` and `PlayOnOne` events. Set true to restore the old behaviour. | Restart. |
+| clientMaxDistance | number | 50.0 | Largest radius a client can request through `PlayWithinDistance`. | Restart. |
 | categories | table&lt;string, number> | ui 0.25, interaction 0.3, alarm 0.6, ambient 0.4 | Named volume presets a sound file maps into via `soundCategory`. | Restart. |
 | soundCategory | table&lt;string, string> | see config.lua | Maps a specific sound file name (without extension) to one of the `categories` keys. A file not listed here uses `defaultVolume`. | Restart. |
 
@@ -36,7 +39,10 @@ Pass an options table as the final argument to a play function. Omit the table o
 | `defaultVolume` | number | Default 0.3. Volume used when a sound file has no category mapping and no explicit volume is given. Restart. |
 | `defaultRange` | number | Default 30.0. Radius used by `PlaySoundInArea` when no radius (nil) is passed; a radius of 0 or less is used as given. Restart. |
 | `minFalloffVolume` | number | Default 0.05. Volume floor at the edge of an area sound's radius (not a hard cutoff — audio is still audible there, just quiet). Restart. |
-| `cooldownMs` | number (ms) | Default 150. Per-player anti-spam cooldown applied only to the legacy `InteractSound_SV:*` net events, not to direct export calls. Restart. |
+| `rateMax` | number | Default 4. Calls allowed per `rateWindowMs` for each player on the legacy `InteractSound_SV:*` net events. Restart. |
+| `rateWindowMs` | number (ms) | Default 2000. Window for `rateMax`. Restart. |
+| `allowClientBroadcast` | boolean | Default false. Lets clients play sounds for other players through the legacy `PlayOnAll` and `PlayOnOne` events. Restart. |
+| `clientMaxDistance` | number | Default 50.0. Largest radius a client can request through `PlayWithinDistance`. Restart. |
 | `categories` | table&lt;string, number> | Default ui 0.25, interaction 0.3, alarm 0.6, ambient 0.4. Named volume presets a sound file maps into via `soundCategory`. Restart. |
 | `soundCategory` | table&lt;string, string> | Default see config.lua. Maps a specific sound file name (without extension) to one of the `categories` keys. A file not listed here uses `defaultVolume`. Restart. |
 

@@ -35,11 +35,13 @@ exports['interact-sound']:StopSound(id, target?)  -- target: a src, or omit to s
   `coords`, down to `Config.minFalloffVolume` at the edge of `radius`. It's a
   snapshot at call time -- players who walk into range afterward won't pick
   up an already-started loop; call it again if you need that.
-- **Cooldown**: `Config.cooldownMs` (default 150ms) anti-spam applies to the
-  legacy `InteractSound_SV:*` net events, since those are the ones a
+- **Rate limit**: `Config.rateMax` calls per `Config.rateWindowMs` (default 4 per
+  2000ms) per player applies to the legacy `InteractSound_SV:*` net events, since those are the ones a
   player's own client can trigger directly. The exports above aren't gated —
   they're for trusted server-side code; a resource forwarding raw client
-  input into them should add its own check.
+  input into them should add its own check. Legacy events that play for other
+  players (`PlayOnAll`, `PlayOnOne` to another player) are ignored unless
+  `Config.allowClientBroadcast` is true. Requires a kora_lib with `Kora.guard`.
 
 ## Examples
 ```lua

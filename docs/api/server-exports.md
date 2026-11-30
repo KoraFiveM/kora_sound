@@ -12,7 +12,7 @@ Namespace: `exports.kora_sound` · Source: `server/main.lua, fxmanifest.lua`
 
 ## How it works
 
-The legacy net-event entry points (`InteractSound_SV:*`) that take `soundFile`/`soundVolume` straight from a client are input-validated before being forwarded to these same functions: `soundFile` must match `^[%w_%-]+$` and be at most 128 characters (the client builds `./sounds/<file>.ogg`, so this also prevents a crafted value walking the NUI's path); `soundVolume` must be a finite number between 0 and 2 or it is dropped (passed as `nil`, which falls through to category/default resolution); and each caller source is subject to a 150ms (`Config.cooldownMs`) per-player cooldown. Direct export calls from other server resources are NOT subject to this validation or cooldown — only the legacy net events are.
+The legacy net-event entry points (`InteractSound_SV:*`) that take `soundFile`/`soundVolume` straight from a client are input-validated before being forwarded to these same functions: `soundFile` must match `^[%w_%-]+$` and be at most 128 characters (the client builds `./sounds/<file>.ogg`, so this also prevents a crafted value walking the NUI's path); `soundVolume` must be a finite number between 0 and 2 or it is dropped (passed as `nil`, which falls through to category/default resolution); and each caller source is subject to a per-player rate limit (`Config.rateMax` per `Config.rateWindowMs`); events that play for other players are ignored unless `Config.allowClientBroadcast` is on; `PlayWithinDistance` is capped at `Config.clientMaxDistance`. Direct export calls from other server resources are NOT subject to this validation or cooldown — only the legacy net events are.
 
 ## Terms used on this page
 
