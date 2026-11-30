@@ -1,4 +1,4 @@
--- Run from the resource directory: lua5.4 test/client.lua
+-- Run from the resource directory: lua5.4 .workspace/test/client.lua
 -- Optional arg1 loads an original client for the regression control.
 local checks = 0
 local function equal(actual, expected, label)

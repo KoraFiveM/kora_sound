@@ -1,6 +1,6 @@
 # kora_sound agent guide
 
-`kora_sound` is a Kora sound resource (a `kora_lib` rebuild of `interact-sound`): server and client exports and legacy net events play bundled `.ogg` files through a Howler NUI page, with area falloff, categories, loops and a cooldown. Layout: `fxmanifest.lua`, `config.lua` (volumes, categories, helpers), `client/main.lua` (exports, events, NUI messages), `server/main.lua` (exports, validated legacy events, loop tracking), `client/html/` (NUI page and sounds), `test/` (offline client and NUI tests).
+`kora_sound` is a Kora sound resource (a `kora_lib` rebuild of `interact-sound`): server and client exports and legacy net events play bundled `.ogg` files through a Howler NUI page, with area falloff, categories, loops and a cooldown. Layout: `fxmanifest.lua`, `config.lua` (volumes, categories, helpers), `client/main.lua` (exports, events, NUI messages), `server/main.lua` (exports, validated legacy events, loop tracking), `client/html/` (NUI page and sounds), `.workspace/test/` (offline client and NUI tests).
 
 ## Documentation
 
