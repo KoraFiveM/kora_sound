@@ -60,5 +60,5 @@ The NUI page loads Howler 2.1.1 from `cdnjs.cloudflare.com`, so players need acc
 
 ## Testing
 
-- `lua5.4 test/client.lua` (from the resource directory) checks the client exports and events with stubs.
-- `node test/sounds.cjs /path/to/howler.core.js` runs the shipped NUI message handler against Howler 2.1.1 with inert audio.
+- `lua5.4 .workspace/test/client.lua` (from the resource directory) checks the client exports and events with stubs.
+- `node .workspace/test/sounds.cjs /path/to/howler.core.js` runs the shipped NUI message handler against Howler 2.1.1 with inert audio.

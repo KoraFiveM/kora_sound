@@ -1,4 +1,4 @@
-// From kora_sound: node test/sounds.cjs /path/to/howler.core.js [client/html/index.html]
+// From kora_sound: node .workspace/test/sounds.cjs /path/to/howler.core.js [client/html/index.html]
 // Actual Howler 2.1.1 + shipped message handler; inert Audio and controlled timers.
 // No audio-file/network loading, browser playback, or in-game memory claim.
 const fs = require('node:fs');
@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const provider = process.argv[2];
 assert(provider, 'supply the pinned Howler 2.1.1 source path');
-const html = process.argv[3] || path.join(__dirname, '../client/html/index.html');
+const html = process.argv[3] || path.join(__dirname, '../../client/html/index.html');
 const timers = new Map();
 let nextTimer = 0;
 const context = {
