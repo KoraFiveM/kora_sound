@@ -78,7 +78,7 @@ loop/stop, and per-player cooldown on top of the original's event API.
 
 
 ## Documentation
-Full docs (exports, events, configuration, sounds, troubleshooting) are in [`docs/`](docs/index.md).
+Full docs (exports, events, configuration, sounds, troubleshooting) are in [`.workspace/docs/`](.workspace/docs/index.md).
 
 ## Install
 
