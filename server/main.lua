@@ -17,8 +17,12 @@ local function validSoundFile(value)
 end
 
 local function validVolume(value)
-    if value == nil then return nil end
-    if type(value) ~= 'number' or value ~= value or value < 0 or value > 2 then return nil end
+    if value == nil then
+        return nil
+    end
+    if type(value) ~= 'number' or value ~= value or value < 0 or value > 2 then
+        return nil
+    end
     return value
 end
 
@@ -74,7 +78,9 @@ local function playInArea(coords, radius, soundFile, volume, options)
 end
 
 local function stopSound(id, target)
-    if not id then return end
+    if not id then
+        return
+    end
 
     if target then
         TriggerClientEvent('InteractSound_CL:StopSound', target, id)
@@ -92,10 +98,10 @@ local function stopSound(id, target)
     activeLoops[id] = nil
 end
 
-exports('PlaySound', playOnSource)         -- (src, file, volume?, options?)
-exports('PlaySoundAll', playOnAll)         -- (file, volume?, options?)
-exports('PlaySoundInArea', playInArea)     -- (coords, radius, file, volume?, options?)
-exports('StopSound', stopSound)            -- (id, target?)
+exports('PlaySound', playOnSource) -- (src, file, volume?, options?)
+exports('PlaySoundAll', playOnAll) -- (file, volume?, options?)
+exports('PlaySoundInArea', playInArea) -- (coords, radius, file, volume?, options?)
+exports('StopSound', stopSound) -- (id, target?)
 Kora.compat.provideExport('interact-sound', 'PlaySound', playOnSource)
 Kora.compat.provideExport('interact-sound', 'PlaySoundAll', playOnAll)
 Kora.compat.provideExport('interact-sound', 'PlaySoundInArea', playInArea)
@@ -103,11 +109,17 @@ Kora.compat.provideExport('interact-sound', 'StopSound', stopSound)
 
 RegisterNetEvent('InteractSound_SV:PlayOnOne', function(clientNetId, soundFile, soundVolume)
     local src = source
-    if not passesCooldown(src) then return end
-    if not validSoundFile(soundFile) then return end
+    if not passesCooldown(src) then
+        return
+    end
+    if not validSoundFile(soundFile) then
+        return
+    end
     local target = tonumber(clientNetId)
     -- GetPlayerName raises on 0 and other non-ids, so only a positive whole id reaches it.
-    if not target or target < 1 or target % 1 ~= 0 or GetPlayerName(target) == nil then return end
+    if not target or target < 1 or target % 1 ~= 0 or GetPlayerName(target) == nil then
+        return
+    end
     if target ~= src and not Config.allowClientBroadcast then
         Kora.print.debug(('ignored legacy broadcast from %s'):format(src))
         return
@@ -117,15 +129,23 @@ end)
 
 RegisterNetEvent('InteractSound_SV:PlayOnSource', function(soundFile, soundVolume)
     local src = source
-    if not passesCooldown(src) then return end
-    if not validSoundFile(soundFile) then return end
+    if not passesCooldown(src) then
+        return
+    end
+    if not validSoundFile(soundFile) then
+        return
+    end
     playOnSource(src, soundFile, validVolume(soundVolume))
 end)
 
 RegisterNetEvent('InteractSound_SV:PlayOnAll', function(soundFile, soundVolume)
     local src = source
-    if not passesCooldown(src) then return end
-    if not validSoundFile(soundFile) then return end
+    if not passesCooldown(src) then
+        return
+    end
+    if not validSoundFile(soundFile) then
+        return
+    end
     if not Config.allowClientBroadcast then
         Kora.print.debug(('ignored legacy broadcast from %s'):format(src))
         return
@@ -135,8 +155,12 @@ end)
 
 RegisterNetEvent('InteractSound_SV:PlayWithinDistance', function(maxDistance, soundFile, soundVolume)
     local src = source
-    if not passesCooldown(src) then return end
-    if not validSoundFile(soundFile) then return end
+    if not passesCooldown(src) then
+        return
+    end
+    if not validSoundFile(soundFile) then
+        return
+    end
     local radius = math.min(tonumber(maxDistance) or Config.defaultRange, Config.clientMaxDistance)
     playInArea(GetEntityCoords(GetPlayerPed(src)), radius, soundFile, validVolume(soundVolume))
 end)
